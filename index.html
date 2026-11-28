@@ -208,6 +208,7 @@
   .m-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin:8px 0 14px}
   .variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;container-type:inline-size}
   .variant.promo{background:var(--pink);border-color:var(--pink);padding:26px 24px;justify-content:space-between;gap:20px}
+  @container (min-width:496px){.variant.promo{grid-column:span 2;flex-direction:row;align-items:center}.variant.promo .btn{flex:none}}
   .variant.promo p{font-family:"Playfair Display",serif;font-size:21px;line-height:1.35;color:var(--olive-dark)}
   .variant.promo p small{display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:10px;opacity:.75}
   .variant.promo .btn{justify-content:center;font-size:14px;padding:11px 18px;background:var(--olive-dark);color:var(--pink)}
