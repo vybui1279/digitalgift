@@ -207,7 +207,10 @@
   .guide ol{padding-left:20px;display:grid;gap:6px;font-size:14px}
   .m-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin:8px 0 14px}
   .variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;container-type:inline-size}
-  @container (min-width:752px) and (max-width:1023px){.variant:last-child:nth-child(3n+1){grid-column:2}}
+  .variant.promo{background:var(--pink);border-color:var(--pink);padding:26px 24px;justify-content:space-between;gap:20px}
+  .variant.promo p{font-family:"Playfair Display",serif;font-size:21px;line-height:1.35;color:var(--olive-dark)}
+  .variant.promo p small{display:block;font-family:Montserrat,sans-serif;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;margin-bottom:10px;opacity:.75}
+  .variant.promo .btn{justify-content:center;font-size:14px;padding:11px 18px;background:var(--olive-dark);color:var(--pink)}
   .variant{background:var(--white);border:1px solid var(--cream-2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
   .v-shot{aspect-ratio:16/10;background:var(--cream-2);position:relative;overflow:hidden}
   .v-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
@@ -302,6 +305,20 @@
   .hero h1{position:relative}.h1a{width:26px;position:relative!important;display:inline-block;vertical-align:top;margin-left:10px}.h1b{width:14px;position:relative!important;display:inline-block;vertical-align:top;margin-top:30px;animation-delay:-1.4s}
   @media (prefers-reduced-motion:reduce){.spk{animation:none}}
   @media (max-width:820px){.bow2{left:-6px}.k2{left:0}}
+
+  /* ===== hero visual: editorial (tham khảo Self Care) ===== */
+  .hero-visual.ed{max-width:480px;padding:70px 0 110px;position:relative}
+  .ed-photo{position:relative;margin-left:8%;aspect-ratio:5/5.6;overflow:hidden;box-shadow:0 24px 50px rgba(74,50,40,.18)}
+  .ed-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .ed-w1,.ed-w2{position:absolute;z-index:3;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;color:#9b3b4f;line-height:.8;letter-spacing:-.01em;pointer-events:none}
+  .ed-w1{font-size:clamp(76px,10vw,132px);top:8px;left:-14px}
+  .ed-w2{font-size:clamp(70px,9vw,120px);bottom:72px;right:-18px}
+  .ed-credit{position:absolute;top:44px;right:0;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15px;color:#9b3b4f}
+  .ed-cap{position:absolute;left:0;bottom:6px;margin:0;font-family:Montserrat,sans-serif;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;line-height:1.45;color:#9b3b4f}
+  .ed-bow{position:absolute;width:80px;top:30%;right:-34px;z-index:4;transform:rotate(14deg)}
+  .ed-bow svg{display:block}
+  .ed-spk{position:absolute;width:22px;bottom:150px;left:2%;z-index:4;animation:tw 3s ease-in-out infinite}
+  @media (max-width:820px){.ed-credit{display:none}.ed-bow{right:-8px;width:64px}.hero-visual.ed{max-width:380px;padding:56px 0 110px}.ed-w1{left:-4px}.ed-w2{right:-4px}}
 </style>
 </head>
 <body>
@@ -323,21 +340,14 @@
         <a class="btn btn-ghost" href="#donate"><svg class="ic" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c-.6.8.6 1.5 0 2.5M12 3.5c-.6.8.6 1.5 0 2.5"/></svg> Mời Violet cà phê</a>
       </div>
     </div>
-    <div class="hero-visual">
-      <div class="pc-back"></div>
-      <div class="arch">
-        <img src="violet.jpg" alt="Violet Bùi" onerror="this.remove()">
-      </div>
-      <div class="stamp"><span>✦</span><small>Violet<br>Mail</small></div>
-      <svg class="postmark" viewBox="0 0 120 60" aria-hidden="true"><circle cx="30" cy="30" r="24" fill="none" stroke="#6f93b8" stroke-width="1.6"/><text x="30" y="27" text-anchor="middle" font-size="7" fill="#6f93b8" font-family="Montserrat" font-weight="700">DIGI GIFT</text><text x="30" y="38" text-anchor="middle" font-size="6" fill="#6f93b8" font-family="Montserrat">2026</text><path d="M58 18q8-5 16 0t16 0 16 0M58 30q8-5 16 0t16 0 16 0M58 42q8-5 16 0t16 0 16 0" fill="none" stroke="#6f93b8" stroke-width="1.6"/></svg>
-      <span class="stk bow" aria-hidden="true"><svg viewBox="0 0 140 120" fill="none" stroke="#d48fa2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M66 42C56 26 30 12 18 20c-12 9 6 26 28 26 8 0 15-2 20-4z"/><path d="M74 42c10-16 36-30 48-22 12 9-6 26-28 26-8 0-15-2-20-4z"/><path d="M30 26c10 3 22 10 30 16M110 26c-10 3-22 10-30 16" stroke-width="1" opacity=".6"/><ellipse cx="70" cy="43" rx="6" ry="5"/><path d="M66 47c-6 14-14 26-26 38-8 8-10 18-4 28"/><path d="M74 47c6 14 14 26 24 36 9 9 12 19 6 29"/></svg></span><span class="stk bow2" aria-hidden="true"><svg viewBox="0 0 140 120" fill="none" stroke="#d48fa2" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M66 42C56 26 30 12 18 20c-12 9 6 26 28 26 8 0 15-2 20-4z"/><path d="M74 42c10-16 36-30 48-22 12 9-6 26-28 26-8 0-15-2-20-4z"/><path d="M30 26c10 3 22 10 30 16M110 26c-10 3-22 10-30 16" stroke-width="1" opacity=".6"/><ellipse cx="70" cy="43" rx="6" ry="5"/><path d="M66 47c-6 14-14 26-26 38-8 8-10 18-4 28"/><path d="M74 47c6 14 14 26 24 36 9 9 12 19 6 29"/></svg></span><svg class="spk k1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#e7c57a"/></svg><svg class="spk k2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#efb9c4"/></svg><svg class="spk k3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#a9bfd4"/></svg><svg class="spk k4" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#e7c57a"/></svg><svg class="spk k5" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#efb9c4"/></svg>
-      <div class="float f1">
-        <small>Gu của Violet</small>
-        <div class="gu"><span>Sống chậm</span><span>Làm đẹp</span><span>Làm việc</span></div>
-        <b>Sống &amp; làm việc có gu ✦</b>
-      </div>
-      <div class="float f2"><span class="script">from</span> <b>Violet Bùi</b> <span class="heart">✦</span></div>
-      
+    <div class="hero-visual ed">
+      <span class="ed-credit">Digital Gift / 2026</span>
+      <div class="ed-photo"><img src="violet.jpg" alt="Violet Bùi" onerror="this.remove()"></div>
+      <span class="ed-w1">Violet</span>
+      <span class="ed-w2">Gift</span>
+      <p class="ed-cap">Sống chậm,<br>làm đẹp,<br>làm việc có gu.</p>
+      <span class="ed-bow" aria-hidden="true"><svg viewBox="0 0 140 120" fill="none" stroke="#9b3b4f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M66 42C56 26 30 12 18 20c-12 9 6 26 28 26 8 0 15-2 20-4z"/><path d="M74 42c10-16 36-30 48-22 12 9-6 26-28 26-8 0-15-2-20-4z"/><ellipse cx="70" cy="43" rx="6" ry="5"/><path d="M66 47c-6 14-14 26-26 38-8 8-10 18-4 28"/><path d="M74 47c6 14 14 26 24 36 9 9 12 19 6 29"/></svg></span>
+      <svg class="ed-spk" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5z" fill="#d9b26a"/></svg>
     </div>
   </div>
 </header>
@@ -430,6 +440,7 @@
       id: "camnang", type: "Cẩm nang online", name: "Bộ Cẩm Nang Thiết Kế Hình Social",
       desc: "4 cẩm nang nhỏ giúp bạn chọn màu, chọn chữ, dùng biểu tượng và chụp hình có gu cho kênh social.",
       cover: "previews/cn-chuphinh.jpg", cta: "Đọc cẩm nang →",
+      promo: { label: "Founder's North", text: "Bạn cũng có thể đóng gói kỹ năng & kiến thức thành cẩm nang online như vậy khi tham gia khoá học <em>Bộ Tứ Chuyển Mình</em> của Founder's North.", cta: "Xem chi tiết →", link: "https://s2s.foundersnorth.com.vn/" },
       guide: [
         "Chọn cẩm nang bạn muốn đọc bên dưới và bấm “Đọc cẩm nang”.",
         "Đọc trực tiếp trên trình duyệt – không cần tải hay đăng nhập.",
@@ -481,7 +492,9 @@
           <div class="v-body"><b>${i.name}</b><span>${i.desc}</span>
             ${i.soon ? '<a class="btn">Coming soon</a>' : `<a class="btn btn-olive" target="_blank" rel="noopener" href="${i.link}">${c.cta || 'Nhận bản sao →'}</a>`}
           </div>
-        </div>`).join('')}</div>
+        </div>`).join('')}${c.promo ? `
+        <div class="variant promo"><p><small>${c.promo.label}</small>${c.promo.text}</p>
+          <a class="btn" target="_blank" rel="noopener" href="${c.promo.link}">${c.promo.cta}</a></div>` : ''}</div>
       <p class="m-foot">Thích món quà này? <a href="#donate" data-close>Mời Violet một ly cà phê →</a></p>`;
     modal.classList.add('show'); document.body.style.overflow = 'hidden';
     modal.querySelector('.sheet').scrollTop = 0;
