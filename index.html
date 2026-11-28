@@ -405,8 +405,8 @@
         <!-- Thay ảnh QR của bạn: đặt file qr.png cùng thư mục -->
         <div class="qr"><img src="qr.png" alt="Mã QR chuyển khoản" onerror="this.replaceWith(document.createTextNode('Đặt ảnh QR (qr.png) vào cùng thư mục'))"></div>
         <div class="info">
-          <strong>BUI VIOLET</strong>
-          <span id="bankLine">Ngân hàng · STK: 0000 0000 00</span>
+          <strong>BUI LE THAO VY</strong>
+          <span id="bankLine">STK: 0000528548297</span>
         </div>
         <button class="btn btn-olive copy" id="copyBtn">Sao chép số tài khoản</button>
       </div>
@@ -456,9 +456,9 @@
 
 <script>
   // ==== Chỉnh thông tin donate tại đây ====
-  const BANK = { name: "Ngân hàng", account: "0000000000" };
+  const BANK = { name: "", account: "0000528548297" };
 
-  document.getElementById('bankLine').textContent = BANK.name + ' · STK: ' + BANK.account;
+  document.getElementById('bankLine').textContent = (BANK.name ? BANK.name + ' · ' : '') + 'STK: ' + BANK.account;
 
   const fill = (el, n, p) => { for (let i = 0; i < n; i++) { const c = document.createElement('i'); if (Math.random() < p) c.className = 'on'; el.appendChild(c); } };
 
