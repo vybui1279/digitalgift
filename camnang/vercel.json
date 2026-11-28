@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/mausac", "destination": "/mausac/", "permanent": true },
+    { "source": "/bieutuong", "destination": "/bieutuong/", "permanent": true },
+    { "source": "/typography", "destination": "/typography/", "permanent": true },
+    { "source": "/chuphinh", "destination": "/chuphinh/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/mausac/:path*", "destination": "https://cn-mausac.vercel.app/:path*" },
+    { "source": "/bieutuong/:path*", "destination": "https://cn-bieutuong.vercel.app/:path*" },
+    { "source": "/typography/:path*", "destination": "https://cn-typography.vercel.app/:path*" },
+    { "source": "/chuphinh/:path*", "destination": "https://cn-chuphinh.vercel.app/:path*" }
+  ]
+}
