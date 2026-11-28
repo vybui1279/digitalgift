@@ -10,7 +10,7 @@
 <style>
   :root{
     --olive:#5b6236; --olive-dark:#3f4424; --cream:#f6f0e4; --cream-2:#efe6d4;
-    --pink:#f2c6cf; --pink-deep:#e29aab; --ink:#2f3120; --muted:#6f7257; --white:#fffdf8;
+    --pink:#f2c6cf; --pink-deep:#e29aab; --ink:#2f3120; --muted:#6f7257; --white:#fffdf8; --blue:#c4d6e7; --blue-soft:#e3edf6; --blue-deep:#6f93b8;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -49,7 +49,7 @@
   .blob{position:absolute;border-radius:50%;background:var(--pink);opacity:.35;filter:blur(2px);z-index:-1}
 
   /* section */
-  section{padding:80px 0}
+  section{padding:80px 0;background:url(previews/bg-bow.jpg) center top/368px auto repeat}
   .head{text-align:center;max-width:640px;margin:0 auto 48px}
   .head h2{font-family:"Playfair Display",serif;font-size:clamp(30px,4.4vw,44px);color:var(--olive-dark);line-height:1.15;margin-top:10px}
   .head p{color:var(--muted);margin-top:12px}
@@ -169,6 +169,7 @@
   .ic{width:1.15em;height:1.15em;flex:none;vertical-align:-.2em}
   .pill .ic{color:var(--pink-deep);margin-right:4px}
   .arch .ph span .ic{width:48px;height:48px;color:var(--olive)}
+  .gu{display:flex;gap:6px;margin:8px 0}.gu span{background:var(--pink);color:var(--olive-dark);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:600}
   .f2{display:flex;align-items:center;gap:6px}.f2 .ic{color:var(--pink-deep);width:20px;height:20px}
   .cup{width:64px;height:64px;border-radius:50%;background:var(--white);display:flex;align-items:center;justify-content:center;color:var(--olive-dark);margin-bottom:14px}
   .cup .ic{width:34px;height:34px}
@@ -178,7 +179,7 @@
   .amounts button span{display:flex;flex-direction:column}
   .amounts button small{font-size:12px;font-weight:500;opacity:.75;margin-top:2px}
   /* collections */
-  .card.col{cursor:pointer}
+  .card.col{cursor:pointer;color:inherit;text-decoration:none}
   .card.col .shot>img{filter:blur(10px) saturate(.9);transform:scale(1.15);opacity:.55}
   .card.col:hover .shot>img{transform:scale(1.2)}
   .stack{position:absolute;inset:0;z-index:1}
@@ -189,6 +190,8 @@
   .card.col:hover .stack img:nth-child(1){transform:rotate(-11deg) translateX(-8px)}
   .card.col:hover .stack img:nth-child(3){transform:rotate(12deg) translateX(8px)}
   .card.col .shot{aspect-ratio:4/3}
+  .card.col .shot.plain>img{filter:none;opacity:1;transform:none;width:100%;height:100%;object-fit:cover;object-position:30% center}
+  .card.col:hover .shot.plain>img{transform:scale(1.04)}
   .card.soon .shot .tag::after{content:none}
 
   /* modal */
@@ -203,7 +206,8 @@
   .guide h4{color:var(--pink);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}
   .guide ol{padding-left:20px;display:grid;gap:6px;font-size:14px}
   .m-sub{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--olive);margin:8px 0 14px}
-  .variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .variants{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;container-type:inline-size}
+  @container (min-width:752px) and (max-width:1023px){.variant:last-child:nth-child(3n+1){grid-column:2}}
   .variant{background:var(--white);border:1px solid var(--cream-2);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
   .v-shot{aspect-ratio:16/10;background:var(--cream-2);position:relative;overflow:hidden}
   .v-shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
@@ -224,6 +228,25 @@
     section{padding:56px 0}
   }
   @media (max-width:420px){ .wrap{padding:0 16px} nav a.cta-sm{display:none} }
+
+  /* nổi trên nền sọc nơ */
+  section{background-size:300px auto}
+  section .head{background:var(--white);max-width:680px;padding:34px 40px 30px;border-radius:28px;border:6px solid var(--white);outline:1.5px dashed #9fb6cc;outline-offset:-14px;box-shadow:0 18px 40px rgba(70,95,125,.22)}
+  .card{border:6px solid var(--white);box-shadow:0 18px 40px rgba(70,95,125,.24)}
+  .card:hover{box-shadow:0 26px 50px rgba(70,95,125,.3)}
+  .donate{background:#fbe9ec;border:8px solid var(--white);box-shadow:0 24px 56px rgba(70,95,125,.28)}
+  #donate{padding-top:40px!important}
+  @media (max-width:640px){section .head{padding:26px 20px 22px}}
+
+  /* hero: thêm baby blue */
+  .hero{background:radial-gradient(60% 70% at 85% 45%,var(--blue-soft) 0,transparent 70%),radial-gradient(40% 50% at 5% 90%,#f8e3e7 0,transparent 70%),var(--cream)}
+  .arch-bg{background:repeating-linear-gradient(90deg,var(--blue) 0 34px,#d3e1ee 34px 38px,var(--blue) 38px 42px,#d3e1ee 42px 46px)}
+  .pill{border-color:var(--blue);box-shadow:0 4px 14px rgba(111,147,184,.15)}
+  .hero h1 em::after{background:var(--blue);opacity:.7}
+  .sparkle.s1{color:var(--blue-deep)}
+  .gu span:nth-child(2){background:var(--blue-soft);color:#3f5d7c}
+  .f2 .ic{color:var(--blue-deep)}
+  .stats{border-top-color:rgba(111,147,184,.5)}
 </style>
 </head>
 <body>
@@ -255,15 +278,15 @@
       <svg class="badge" viewBox="0 0 120 120" aria-hidden="true">
         <defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
         <circle cx="60" cy="60" r="58" fill="#5b6236"/>
-        <text font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="3.2" fill="#f6f0e4"><textPath href="#circ">FREE GIFT ✦ SỐNG CÓ GU ✦ VIOLET ✦ </textPath></text>
+        <text font-family="Montserrat" font-size="10.5" font-weight="700" letter-spacing="3.2" fill="#f6f0e4"><textPath href="#circ">VIOLET BÙI ✦ SỐNG CÓ GU ✦ </textPath></text>
         <text x="60" y="70" text-anchor="middle" font-size="28" fill="#f2c6cf">♡</text>
       </svg>
       <div class="float f1">
-        <small>Hôm nay</small>
-        <div class="checks"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-        <b>3/4 thói quen ✓</b>
+        <small>Gu của Violet</small>
+        <div class="gu"><span>Sống chậm</span><span>Làm đẹp</span><span>Làm việc</span></div>
+        <b>Sống &amp; làm việc có gu ✦</b>
       </div>
-      <div class="float f2"><svg class="ic" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-3.9 0-6.5-2.6-6.5-6 0-3.3 2.5-5 3.5-8 1.8 1.2 2.5 3 2.3 4.6C12.6 10 13.6 8.6 14 7c2.5 2 4.5 4.6 4.5 8 0 3.4-2.6 6-6.5 6z"/><path d="M12 21c-1.5 0-2.6-1-2.6-2.5S11 16 12 14.5c1 1.5 2.6 2.5 2.6 4S13.5 21 12 21z"/></svg> <b>12 ngày</b> kiên trì</div>
+      <div class="float f2"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg> <b>Violet Bùi</b> gửi tặng bạn</div>
       <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
     </div>
   </div>
@@ -347,38 +370,40 @@
           link:"https://docs.google.com/spreadsheets/d/1miuPyWEkjJ5BI93W0f-71F-kFZ6rzM0qvUGq2_xwEQo/copy" },
         { name:"Summer", desc:"Vàng & xanh dương tươi sáng như nắng hè.", preview:"previews/summer.webp",
           link:"https://docs.google.com/spreadsheets/d/1hDtEdfs9TRGMH1eoHKOedT_E6JyYkFG5esYcUvJFH6g/copy" },
-        { name:"Best Version", desc:"Đỏ rượu & hồng pastel – phiên bản đẹp nhất của bạn.", preview:"previews/best-version.webp",
+        { name:"Romantic Red", desc:"Đỏ rượu & hồng pastel – phiên bản đẹp nhất của bạn.", preview:"previews/best-version.webp",
           link:"https://docs.google.com/spreadsheets/d/17fysaoRsEkMRiqXb4v6t_Je6cCJPr4iwLEJxeQkRtHg/copy" },
-        { name:"Violet Signature", desc:"Olive & hồng đặc trưng Violet, có biểu đồ theo ngày.", preview:"previews/violet-olive.png", soon:true },
+        { name:"Violet Signature", desc:"Olive & hồng đặc trưng Violet, có biểu đồ theo ngày.", preview:"previews/violet-olive.png",
+          link:"https://docs.google.com/spreadsheets/d/1rfePoNGBKWA9WFs_m76X07maxYR_Ve2pAEdxe3Z7AYU/copy" },
       ]
     },
     {
       id: "slide", type: "SOP · Claude Skill", name: "SOP Skill Tạo Slide có Gu",
       desc: "Quy trình + skill giúp bạn dựng slide đẹp, đúng gu chỉ trong vài phút.",
-      soon: true, guide: [], items: []
+      href: "https://canva.link/c96x1rfqw1tsfab", cover: "previews/slide.jpg", guide: [], items: []
     },
     {
-      id: "more", type: "Sắp ra mắt", name: "Món quà tiếp theo",
-      desc: "Violet đang chuẩn bị – follow để nhận sớm nhất nhé!", soon: true, guide: [], items: []
+      id: "camnang", type: "Cẩm nang", name: "Bộ Cẩm Nang Thiết Kế Hình Social",
+      desc: "4 cẩm nang nhỏ: Màu sắc, Biểu tượng, Typography, Chụp hình – làm hình social đúng gu.",
+      href: "https://camnang.violetbui.com", guide: [], items: []
     },
   ];
 
   const grid = document.getElementById('gifts');
   const ready = c => c.items.filter(i => !i.soon).length;
   grid.innerHTML = COLLECTIONS.map(c => `
-    <article class="card col${c.soon ? ' soon' : ''}" ${c.soon ? '' : `data-id="${c.id}" tabindex="0" role="button" aria-label="Xem ${c.name}"`}>
-      <div class="shot">${c.cover ? `
+    <${c.href ? 'a' : 'article'} class="card col${c.soon ? ' soon' : ''}" ${c.href ? `href="${c.href}" target="_blank" rel="noopener"` : c.soon ? '' : `data-id="${c.id}" tabindex="0" role="button" aria-label="Xem ${c.name}"`}>
+      <div class="shot${c.items.length ? '' : ' plain'}">${c.cover ? `
         <img src="${c.cover}" alt="" loading="lazy" onerror="this.remove()">
         <div class="stack">${c.items.slice(0,3).map(i => `<img src="${i.preview}" alt="">`).join('')}</div>` : ''}
         <span class="tag">${c.type}</span>
       </div>
       <div class="body">
-        <span class="cat">${c.soon ? 'Sắp ra mắt' : ready(c) + ' phiên bản · miễn phí'}</span>
+        <span class="cat">${c.soon ? 'Sắp ra mắt' : c.href ? 'Miễn phí' : ready(c) + ' phiên bản · miễn phí'}</span>
         <h3>${c.name}</h3>
         <p>${c.desc}</p>
-        ${c.soon ? '<a class="btn">Coming soon</a>' : '<span class="btn btn-olive">Xem bộ quà →</span>'}
+        ${c.soon ? '<span class="btn">Coming soon</span>' : `<span class="btn btn-olive">${c.href ? 'Nhận quà →' : 'Xem bộ quà →'}</span>`}
       </div>
-    </article>`).join('');
+    </${c.href ? 'a' : 'article'}>`).join('');
 
   const modal = document.getElementById('modal'), mBody = document.getElementById('mBody');
   const open = id => {
