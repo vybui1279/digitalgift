@@ -265,7 +265,9 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const img = p => !p ? '' : /^(https?:|data:)/.test(p) ? p : '../' + p;
   let toastT;
-  const toast = (msg, bad) => { const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', bad ? 5000 : 2200); };
+  const toast = (msg, bad) => {
+    if (/not accessible by personal access token|Resource not accessible/i.test(msg))
+      msg = 'Token chưa có quyền ghi. Vào GitHub → Settings → Personal access tokens → sửa token: Contents = Read and write.'; const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', bad ? 5000 : 2200); };
 
   // ---------- login ----------
   const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
@@ -319,7 +321,12 @@
       }
       mark(key, false);
     }
-    if (failed) toast('Không tải được dữ liệu từ GitHub (' + failed + '). Kiểm tra lại token.', true);
+    if (location.protocol === 'file:' && !token()) {
+      $('#tokenNote').innerHTML = 'Bạn đang mở admin trực tiếp từ file trên máy nên trình duyệt không cho đọc dữ liệu. Hãy mở <b>https://digigift.violetbui.com/admin/</b>, hoặc bấm <a href="#" id="noteSettings2">Kết nối GitHub</a> để đọc dữ liệu thẳng từ GitHub.';
+      $('#noteSettings2').onclick = e => { e.preventDefault(); openSettings(); };
+      $('#tokenNote').classList.remove('hidden');
+    }
+    else if (failed) toast('Không tải được dữ liệu từ GitHub (' + failed + '). Kiểm tra lại token.', true);
     renderList(); renderHome();
   }
 
