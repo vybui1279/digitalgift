@@ -83,6 +83,13 @@
   .tabs button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer;color:var(--muted)}
   .tabs button.on{background:var(--white);color:var(--olive-dark);box-shadow:0 2px 6px rgba(74,50,40,.12)}
   .hint{font-size:12px;color:var(--muted);margin:-6px 0 12px}
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+  .stat{background:var(--cream);border-radius:16px;padding:18px}
+  .stat b{display:block;font-family:"Playfair Display",serif;font-size:36px;color:var(--olive-dark);line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+  .steps-ol{padding-left:18px;margin-bottom:14px;display:grid;gap:6px;color:var(--olive-dark)}
+  .steps-ol a{color:var(--olive);font-weight:600}
+  code{background:var(--cream-2);padding:1px 6px;border-radius:5px;font-size:13px}
   .modal{position:fixed;inset:0;background:rgba(59,42,34,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
   .modal .box{background:var(--white);border-radius:20px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
   .modal .box h3{margin-bottom:10px}
@@ -123,7 +130,31 @@
     <div class="tabs" id="tabs">
       <button class="on" data-tab="gifts">Kho quà tặng</button>
       <button data-tab="home">Nội dung trang chủ</button>
+      <button data-tab="stats">Lượt truy cập</button>
     </div>
+
+    <section id="statsView" class="hidden">
+      <div class="panel">
+        <h3>Lượt truy cập trang chủ</h3>
+        <div class="stat-grid">
+          <div class="stat"><b id="stTotal">–</b><span>Lượt truy cập</span></div>
+        </div>
+        <p class="hint" id="stMsg" style="margin:12px 0 0"></p>
+        <div class="bar" style="margin:14px 0 0">
+          <button class="btn ghost sm" id="stRefresh">Làm mới</button>
+          <a class="btn sm" id="stDash" target="_blank" rel="noopener">Xem chi tiết theo ngày, nguồn, thiết bị ↗</a>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>Cài đặt GoatCounter</h3>
+        <ol class="steps-ol">
+          <li>Đăng ký miễn phí tại <a href="https://www.goatcounter.com/signup" target="_blank" rel="noopener">goatcounter.com/signup</a>. Ô <b>Code</b> là tên ngắn của trang, ví dụ <code>violetgift</code>.</li>
+          <li>Vào trang GoatCounter của bạn → <b>Settings</b> → tick <b>Allow adding visitor counts on your website</b> → Save. (Để admin đọc được số liệu.)</li>
+          <li>Nhập Code vào ô dưới, bấm <b>Lưu &amp; đăng lên web</b>. Từ đó mỗi lượt vào trang chủ sẽ được đếm.</li>
+        </ol>
+        <label class="f">Code GoatCounter<input type="text" id="gcCode" placeholder="vd: violetgift"></label>
+      </div>
+    </section>
 
     <section id="homeView" class="hidden">
       <div id="homeForm"></div>
@@ -481,11 +512,41 @@
   $('#tabs').onclick = e => {
     const b = e.target.closest('button[data-tab]'); if (!b) return;
     document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
-    const home = b.dataset.tab === 'home';
-    $('#homeView').classList.toggle('hidden', !home);
-    $('#listView').classList.toggle('hidden', home);
+    const tab = b.dataset.tab;
+    $('#homeView').classList.toggle('hidden', tab !== 'home');
+    $('#statsView').classList.toggle('hidden', tab !== 'stats');
+    $('#listView').classList.toggle('hidden', tab !== 'gifts');
     $('#editView').classList.add('hidden'); cur = -1; renderList();
+    if (tab === 'stats') loadStats();
   };
+
+  // ---------- lượt truy cập ----------
+  const gcCode = () => ((site.analytics || {}).goatcounter || '').trim().toLowerCase();
+  async function loadStats() {
+    const code = gcCode();
+    $('#gcCode').value = code;
+    $('#stDash').classList.toggle('hidden', !code);
+    $('#stTotal').textContent = '–';
+    if (!code) { $('#stMsg').textContent = 'Chưa cài đặt. Làm theo 3 bước bên dưới để bắt đầu đếm.'; return; }
+    $('#stDash').href = `https://${code}.goatcounter.com`;
+    $('#stMsg').textContent = 'Đang tải…';
+    try {
+      const r = await fetch(`https://${code}.goatcounter.com/counter/TOTAL.json?t=${Date.now()}`);
+      if (r.status === 404) { $('#stTotal').textContent = '0'; $('#stMsg').textContent = 'Chưa có lượt truy cập nào.'; return; }
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json();
+      $('#stTotal').textContent = j.count ?? '0';
+      $('#stMsg').textContent = 'Tính từ lúc cài GoatCounter. Không tính lượt mở trang admin.';
+    } catch (e) {
+      $('#stMsg').textContent = 'Không đọc được số liệu. Kiểm tra lại Code, và bước 2 (Allow adding visitor counts) đã bật chưa.';
+    }
+  }
+  $('#stRefresh').onclick = loadStats;
+  $('#gcCode').oninput = e => {
+    site.analytics = { ...(site.analytics || {}), goatcounter: e.target.value.trim().toLowerCase().replace(/\.goatcounter\.com.*$/, '').replace(/^https?:\/\//, '') };
+    mark('site', true);
+  };
+  $('#gcCode').onchange = loadStats;
 
   // ---------- nội dung trang chủ ----------
   // [đường dẫn, nhãn, kiểu, gợi ý]; kiểu: text | area | lines | img | url

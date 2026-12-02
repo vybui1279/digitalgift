@@ -524,7 +524,16 @@
     if (C.steps) document.querySelector('.course-steps').innerHTML = C.steps.map((st, i) =>
       '<li class="reveal in"><b>' + String(i + 1).padStart(2, '0') + '</b><strong>' + esc(st.title || '') + '</strong>' + esc(st.text || '') + '</li>').join('');
   };
-  fetch('data/site.json', { cache: 'no-cache' }).then(r => r.json()).then(applySite).catch(() => {});
+  // Đếm lượt truy cập bằng GoatCounter (mã trang đặt trong /admin → tab Lượt truy cập)
+  const startStats = S => {
+    const code = ((S.analytics || {}).goatcounter || '').trim().toLowerCase();
+    if (!/^[a-z0-9-]+$/.test(code) || /^(localhost|127\.)/.test(location.hostname)) return;
+    const sc = document.createElement('script');
+    sc.async = true; sc.src = 'https://gc.zgo.at/count.js';
+    sc.dataset.goatcounter = 'https://' + code + '.goatcounter.com/count';
+    document.body.appendChild(sc);
+  };
+  fetch('data/site.json', { cache: 'no-cache' }).then(r => r.json()).then(S => { applySite(S); startStats(S); }).catch(() => {});
 
   const fill = (el, n, p) => { for (let i = 0; i < n; i++) { const c = document.createElement('i'); if (Math.random() < p) c.className = 'on'; el.appendChild(c); } };
 
