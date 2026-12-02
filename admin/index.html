@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin · Digital Gift</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--olive:#7a5646;--olive-dark:#4a3228;--cream:#f6f0e4;--cream-2:#efe6d4;--pink:#f2c6cf;--pink-deep:#e29aab;--ink:#3b2a22;--muted:#80695d;--white:#fffdf8;--red:#b5483f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--cream);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+  h1,h2,h3{font-family:"Playfair Display",Georgia,serif;color:var(--olive-dark);font-weight:700}
+  button,input,textarea,select{font:inherit;color:inherit}
+  .btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer;background:var(--olive);color:var(--cream);text-decoration:none;white-space:nowrap}
+  .btn:disabled{opacity:.5;cursor:default}
+  .btn.ghost{background:transparent;color:var(--olive-dark);border:1.5px solid var(--olive)}
+  .btn.pink{background:var(--pink);color:var(--olive-dark)}
+  .btn.sm{padding:6px 12px;font-size:12px}
+  .btn.danger{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+  .icon{width:32px;height:32px;padding:0;justify-content:center;border-radius:50%}
+
+  /* login */
+  #login{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:16px}
+  .login-box{background:var(--white);border-radius:24px;padding:36px 30px;width:100%;max-width:360px;text-align:center;box-shadow:0 18px 40px rgba(74,50,40,.15)}
+  .login-box h1{font-size:28px;margin-bottom:6px}
+  .login-box p{color:var(--muted);margin-bottom:20px}
+  .login-box input{width:100%;text-align:center;font-size:18px;letter-spacing:.3em;margin-bottom:12px}
+  .login-box .btn{width:100%;justify-content:center;padding:12px}
+  .err{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}
+
+  /* layout */
+  header.top{position:sticky;top:0;z-index:5;background:var(--olive-dark);color:var(--cream)}
+  header.top .in{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  header.top h1{color:var(--cream);font-size:20px;margin-right:auto}
+  header.top h1 span{color:var(--pink);font-style:italic}
+  header.top .btn.ghost{color:var(--cream);border-color:rgba(246,240,228,.5)}
+  .status{font-size:12px;opacity:.85}
+  .dirty .status{color:var(--pink);opacity:1;font-weight:600}
+  main{max-width:1100px;margin:0 auto;padding:24px 16px 80px}
+  .bar{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .bar h2{font-size:24px;margin-right:auto}
+  .note{background:var(--white);border:1.5px dashed var(--pink-deep);border-radius:16px;padding:14px 16px;margin-bottom:20px;color:var(--olive-dark)}
+  .note a{color:var(--olive);font-weight:600}
+
+  /* list */
+  .list{display:grid;gap:10px}
+  .row{background:var(--white);border:1px solid var(--cream-2);border-radius:16px;padding:10px;display:flex;align-items:center;gap:12px}
+  .row img,.row .noimg{width:84px;height:56px;border-radius:10px;object-fit:cover;background:var(--cream-2);flex:none}
+  .row .meta{flex:1;min-width:0}
+  .row .meta b{font-family:"Playfair Display",serif;font-size:17px;color:var(--olive-dark);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row .meta small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .chip{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--pink);color:var(--olive-dark);margin-right:4px}
+  .chip.gray{background:var(--cream-2);color:var(--muted)}
+  .row .acts{display:flex;gap:6px;flex:none}
+  .row.hidden-row{opacity:.55}
+
+  /* editor */
+  .panel{background:var(--white);border-radius:20px;padding:22px;border:1px solid var(--cream-2);margin-bottom:16px}
+  .panel h3{font-size:18px;margin-bottom:14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .full{grid-column:1/-1}
+  label.f{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600;color:var(--olive);letter-spacing:.03em}
+  label.f small{font-weight:400;color:var(--muted);letter-spacing:0}
+  input[type=text],input[type=password],input[type=url],textarea,select{width:100%;border:1.5px solid var(--cream-2);background:#fff;border-radius:10px;padding:9px 11px;font-size:14px;font-weight:400;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--pink-deep)}
+  textarea{resize:vertical;min-height:70px}
+  .check{display:flex;align-items:center;gap:8px;font-weight:500;color:var(--ink);font-size:13px;cursor:pointer}
+  .check input{width:16px;height:16px;accent-color:var(--olive)}
+  .img-field{display:flex;gap:8px;align-items:center}
+  .img-field input[type=text]{flex:1}
+  .img-field img{width:52px;height:36px;object-fit:cover;border-radius:6px;background:var(--cream-2);flex:none}
+  .sub{border:1.5px solid var(--cream-2);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--cream)}
+  .sub-head{display:flex;align-items:center;gap:6px;margin-bottom:10px}
+  .sub-head b{margin-right:auto;color:var(--olive-dark)}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg label{border:1.5px solid var(--olive);border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;font-size:13px}
+  .seg input{display:none}
+  .seg label:has(input:checked){background:var(--olive);color:var(--cream)}
+  .hidden{display:none!important}
+  .modal{position:fixed;inset:0;background:rgba(59,42,34,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+  .modal .box{background:var(--white);border-radius:20px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+  .modal .box h3{margin-bottom:10px}
+  .modal ol{padding-left:18px;margin:8px 0 14px;color:var(--olive-dark);display:grid;gap:4px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--olive-dark);color:var(--cream);padding:11px 18px;border-radius:999px;z-index:20;max-width:calc(100% - 32px);text-align:center;transition:opacity .3s;opacity:0;pointer-events:none}
+  .toast.show{opacity:1}
+  .toast.bad{background:var(--red)}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}.row{flex-wrap:wrap}.row .acts{width:100%;justify-content:flex-end}.panel{padding:16px}}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="login-box" id="loginForm">
+    <h1>Admin</h1>
+    <p>Kho quà Digital Gift</p>
+    <input type="password" id="pw" placeholder="••••••" autocomplete="current-password" inputmode="numeric" autofocus>
+    <button class="btn" type="submit">Đăng nhập</button>
+    <div class="err" id="loginErr"></div>
+  </form>
+</div>
+
+<div id="app" class="hidden">
+  <header class="top"><div class="in">
+    <h1>Violet <span>Admin</span></h1>
+    <span class="status" id="status">Đã đồng bộ</span>
+    <a class="btn ghost sm" href="../" target="_blank">Xem trang ↗</a>
+    <button class="btn ghost sm" id="btnSettings">Kết nối GitHub</button>
+    <button class="btn pink sm" id="btnSave">Lưu & đăng lên web</button>
+    <button class="btn ghost sm" id="btnLogout">Thoát</button>
+  </div></header>
+
+  <main>
+    <div class="note hidden" id="tokenNote">
+      Chưa kết nối GitHub nên chưa thể lưu lên web. Bấm <a href="#" id="noteSettings">Kết nối GitHub</a> để nhập token (chỉ cần làm 1 lần trên mỗi máy).
+    </div>
+
+    <section id="listView">
+      <div class="bar">
+        <h2>Bộ quà tặng</h2>
+        <button class="btn" id="btnAdd">+ Thêm card</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <section id="editView" class="hidden">
+      <div class="bar">
+        <button class="btn ghost sm" id="btnBack">← Danh sách</button>
+        <h2 id="editTitle">Sửa card</h2>
+      </div>
+
+      <div class="panel">
+        <h3>Thông tin card</h3>
+        <div class="grid2">
+          <label class="f">Tên quà tặng<input type="text" data-k="name" placeholder="VD: Template Habit Tracker"></label>
+          <label class="f">Phân loại quà tặng <small>Hiện trên nhãn của card</small><input type="text" data-k="type" list="typeList" placeholder="VD: Google Sheets Template"></label>
+          <label class="f full">Description<textarea data-k="desc" rows="3" placeholder="Mô tả ngắn hiện dưới tên card"></textarea></label>
+          <label class="f full">Ảnh bìa <small>Đường dẫn ảnh, hoặc bấm Tải ảnh</small>
+            <div class="img-field"><img alt=""><input type="text" data-k="cover" placeholder="previews/ten-anh.jpg"><button type="button" class="btn ghost sm" data-upload="cover">Tải ảnh</button></div>
+          </label>
+          <div class="full">
+            <label class="f" style="margin-bottom:6px">Khi bấm vào card</label>
+            <div class="seg" id="modeSeg">
+              <label><input type="radio" name="mode" value="set" checked>Mở bộ quà (nhiều phiên bản)</label>
+              <label><input type="radio" name="mode" value="link">Mở thẳng 1 link</label>
+            </div>
+          </div>
+          <label class="f full" id="hrefField">Link nhận quà<input type="url" data-k="href" placeholder="https://..."></label>
+          <label class="check"><input type="checkbox" data-k="soon"> Sắp ra mắt (chưa cho bấm)</label>
+          <label class="check"><input type="checkbox" data-k="hidden"> Ẩn khỏi trang chủ</label>
+        </div>
+      </div>
+
+      <div id="setFields">
+        <div class="panel">
+          <h3>Nội dung trong bộ quà</h3>
+          <div class="grid2">
+            <label class="f">Nhãn số lượng <small>Để trống = "N phiên bản"</small><input type="text" data-k="countLabel" placeholder="VD: 4 cẩm nang đắt giá"></label>
+            <label class="f">Tiêu đề danh sách <small>Để trống = "Chọn phiên bản"</small><input type="text" data-k="pickLabel" placeholder="VD: Chọn cẩm nang"></label>
+            <label class="f">Chữ trên nút <small>Để trống = "Nhận bản sao →"</small><input type="text" data-k="cta" placeholder="VD: Đọc cẩm nang →"></label>
+            <label class="f">Mã card <small>Không dấu, không trùng</small><input type="text" data-k="id" placeholder="vd: habit"></label>
+            <label class="f full">Hướng dẫn sử dụng <small>Mỗi dòng là một bước</small><textarea data-k="guide" rows="4"></textarea></label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="bar" style="margin-bottom:10px"><h3 style="margin:0;margin-right:auto">Phiên bản</h3><button class="btn sm" id="addItem">+ Thêm phiên bản</button></div>
+          <div id="items"></div>
+        </div>
+
+        <div class="panel">
+          <div class="bar" style="margin-bottom:10px"><h3 style="margin:0;margin-right:auto">Khung quảng cáo</h3><button class="btn sm" id="addPromo">+ Thêm khung</button></div>
+          <div id="promos"></div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <button class="btn danger" id="btnDelete">Xoá card này</button>
+        <span style="margin-left:auto"></span>
+        <button class="btn" id="btnDone">Xong</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<datalist id="typeList"></datalist>
+<input type="file" id="filePick" accept="image/*" class="hidden">
+
+<div class="modal hidden" id="settings">
+  <form class="box" id="settingsForm">
+    <h3>Kết nối GitHub</h3>
+    <p style="color:var(--muted)">Trang admin lưu thay đổi thẳng vào repo <b>vybui1279/digitalgift</b>, GitHub Pages sẽ cập nhật web sau khoảng 1 phút. Cách lấy token:</p>
+    <ol>
+      <li>Mở <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a>.</li>
+      <li>Repository access: <b>Only select repositories</b> → chọn <b>digitalgift</b>.</li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b>.</li>
+      <li>Generate token rồi dán vào ô dưới.</li>
+    </ol>
+    <label class="f" style="margin-bottom:14px">Token<input type="password" id="tokenInput" placeholder="github_pat_..." autocomplete="off"></label>
+    <div class="bar" style="margin:0">
+      <button type="button" class="btn danger sm" id="tokenClear">Xoá token</button>
+      <span style="margin-left:auto"></span>
+      <button type="button" class="btn ghost" data-close>Huỷ</button>
+      <button class="btn" type="submit">Lưu</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const REPO = 'vybui1279/digitalgift', BRANCH = 'main', DATA_PATH = 'data/gifts.json';
+  const PW_HASH = '2b25be337b5036e875c11b39fe2800dd90f1401ae8392a28c9b678cb0362d9e9';
+  const $ = s => document.querySelector(s);
+  const store = {
+    get: (k, ss) => { try { return (ss ? sessionStorage : localStorage).getItem(k); } catch (e) { return null; } },
+    set: (k, v, ss) => { try { (ss ? sessionStorage : localStorage)[v == null ? 'removeItem' : 'setItem'](k, v); } catch (e) {} }
+  };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const img = p => !p ? '' : /^(https?:|data:)/.test(p) ? p : '../' + p;
+  let toastT;
+  const toast = (msg, bad) => { const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (bad ? ' bad' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = 'toast', bad ? 5000 : 2200); };
+
+  // ---------- login ----------
+  const sha = async s => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map(b => b.toString(16).padStart(2, '0')).join('');
+  $('#loginForm').onsubmit = async e => {
+    e.preventDefault();
+    if (await sha($('#pw').value.trim()) === PW_HASH) { store.set('dg_admin', '1', true); start(); }
+    else { $('#loginErr').textContent = 'Sai mật khẩu'; $('#pw').select(); }
+  };
+  $('#btnLogout').onclick = () => {
+    if (dirty && !confirm('Có thay đổi chưa lưu. Vẫn thoát?')) return;
+    store.set('dg_admin', null, true); location.reload();
+  };
+
+  // ---------- data ----------
+  let data = [], sha_ = null, dirty = false, cur = -1;
+  const token = () => store.get('dg_token');
+  const gh = (path, opt = {}) => fetch(`https://api.github.com/repos/${REPO}/contents/${path}`, {
+    ...opt, headers: { Authorization: 'Bearer ' + token(), Accept: 'application/vnd.github+json', ...(opt.headers || {}) }
+  });
+  const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
+  const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
+
+  const setDirty = v => { dirty = v; document.body.classList.toggle('dirty', v); $('#status').textContent = v ? '● Chưa lưu' : 'Đã đồng bộ'; };
+  addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  async function load() {
+    $('#tokenNote').classList.toggle('hidden', !!token());
+    try {
+      if (token()) {
+        const r = await gh(`${DATA_PATH}?ref=${BRANCH}&t=${Date.now()}`);
+        if (!r.ok) throw new Error('GitHub ' + r.status);
+        const j = await r.json(); sha_ = j.sha; data = JSON.parse(unb64(j.content));
+      } else {
+        data = await (await fetch('../' + DATA_PATH + '?t=' + Date.now())).json();
+      }
+    } catch (e) {
+      toast('Không tải được dữ liệu từ GitHub (' + e.message + '). Kiểm tra lại token.', true);
+      try { data = await (await fetch('../' + DATA_PATH)).json(); } catch (e2) { data = []; }
+    }
+    setDirty(false); renderList();
+  }
+
+  async function save() {
+    if (!token()) { openSettings(); return; }
+    const bad = data.find(c => !c.name || !c.id);
+    if (bad) { toast('Có card thiếu tên hoặc mã card', true); return; }
+    const ids = data.map(c => c.id); if (new Set(ids).size !== ids.length) { toast('Có 2 card trùng mã card', true); return; }
+    const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Đang lưu…';
+    try {
+      const r = await gh(DATA_PATH, { method: 'PUT', body: JSON.stringify({
+        message: 'Admin: cập nhật kho quà', branch: BRANCH, sha: sha_ || undefined,
+        content: b64(JSON.stringify(clean(data), null, 2) + '\n')
+      }) });
+      const j = await r.json();
+      if (r.status === 409) throw new Error('Dữ liệu trên GitHub vừa bị đổi ở nơi khác. Tải lại trang rồi sửa lại nhé.');
+      if (!r.ok) throw new Error(j.message || r.status);
+      sha_ = j.content.sha; setDirty(false);
+      toast('Đã lưu ✦ Web sẽ cập nhật sau khoảng 1 phút');
+    } catch (e) { toast('Lưu thất bại: ' + e.message, true); }
+    btn.disabled = false; btn.textContent = 'Lưu & đăng lên web';
+  }
+  $('#btnSave').onclick = save;
+  addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); save(); } });
+
+  // bỏ trường rỗng cho gọn file
+  const clean = v => Array.isArray(v) ? v.map(clean) : v && typeof v === 'object'
+    ? Object.fromEntries(Object.entries(v).filter(([k, x]) => !(x === '' || x === false || x == null) || ['guide', 'items'].includes(k)).map(([k, x]) => [k, clean(x)]))
+    : v;
+
+  // ---------- image upload ----------
+  let uploadCb = null;
+  const pickImage = cb => { if (!token()) { openSettings(); return; } uploadCb = cb; $('#filePick').value = ''; $('#filePick').click(); };
+  $('#filePick').onchange = async () => {
+    const f = $('#filePick').files[0]; if (!f || !uploadCb) return;
+    if (f.size > 5e6) { toast('Ảnh lớn hơn 5MB, hãy nén nhỏ lại', true); return; }
+    const ext = (f.name.split('.').pop() || 'jpg').toLowerCase();
+    const base = f.name.replace(/\.[^.]+$/, '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'anh';
+    const path = `previews/${base}-${Date.now().toString(36)}.${ext}`;
+    toast('Đang tải ảnh lên…');
+    try {
+      const content = await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result.split(',')[1]); r.onerror = no; r.readAsDataURL(f); });
+      const r = await gh(path, { method: 'PUT', body: JSON.stringify({ message: 'Admin: thêm ảnh ' + path, branch: BRANCH, content }) });
+      if (!r.ok) throw new Error((await r.json()).message || r.status);
+      uploadCb(path, URL.createObjectURL(f)); toast('Đã tải ảnh ✦');
+    } catch (e) { toast('Tải ảnh thất bại: ' + e.message, true); }
+  };
+
+  // ---------- list ----------
+  function renderList() {
+    $('#typeList').innerHTML = [...new Set(data.map(c => c.type).filter(Boolean))].map(t => `<option value="${esc(t)}">`).join('');
+    $('#list').innerHTML = data.length ? data.map((c, i) => `
+      <div class="row${c.hidden ? ' hidden-row' : ''}">
+        ${c.cover ? `<img src="${esc(img(c.cover))}" alt="" onerror="this.outerHTML='<div class=noimg></div>'">` : '<div class="noimg"></div>'}
+        <div class="meta">
+          <b>${esc(c.name || '(chưa đặt tên)')}</b>
+          <small>${c.type ? `<span class="chip">${esc(c.type)}</span>` : ''}${c.hidden ? '<span class="chip gray">Đang ẩn</span>' : ''}${c.soon ? '<span class="chip gray">Sắp ra mắt</span>' : ''}${esc(c.href ? 'Link: ' + c.href : (c.items || []).length + ' phiên bản')}</small>
+        </div>
+        <div class="acts">
+          <button class="btn ghost icon" data-up="${i}" title="Lên" ${i ? '' : 'disabled'}>↑</button>
+          <button class="btn ghost icon" data-down="${i}" title="Xuống" ${i < data.length - 1 ? '' : 'disabled'}>↓</button>
+          <button class="btn sm" data-edit="${i}">Sửa</button>
+        </div>
+      </div>`).join('') : '<p style="color:var(--muted)">Chưa có card nào.</p>';
+  }
+  $('#list').onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const swap = (i, j) => { [data[i], data[j]] = [data[j], data[i]]; setDirty(true); renderList(); };
+    if (b.dataset.up) swap(+b.dataset.up, b.dataset.up - 1);
+    else if (b.dataset.down) swap(+b.dataset.down, +b.dataset.down + 1);
+    else if (b.dataset.edit) edit(+b.dataset.edit);
+  };
+  $('#btnAdd').onclick = () => {
+    data.push({ id: 'qua-' + Date.now().toString(36), type: '', name: '', desc: '', cover: '', guide: [], items: [] });
+    setDirty(true); edit(data.length - 1);
+  };
+
+  // ---------- editor ----------
+  const showList = () => { $('#editView').classList.add('hidden'); $('#listView').classList.remove('hidden'); cur = -1; renderList(); scrollTo(0, 0); };
+  $('#btnBack').onclick = $('#btnDone').onclick = showList;
+  $('#btnDelete').onclick = () => {
+    if (!confirm(`Xoá card "${data[cur].name || 'chưa đặt tên'}"? (Chỉ mất hẳn sau khi bấm Lưu)`)) return;
+    data.splice(cur, 1); setDirty(true); showList();
+  };
+
+  const fields = () => document.querySelectorAll('#editView [data-k]');
+  function edit(i) {
+    cur = i; const c = data[i];
+    c.guide ||= []; c.items ||= [];
+    $('#listView').classList.add('hidden'); $('#editView').classList.remove('hidden');
+    $('#editTitle').textContent = c.name ? 'Sửa: ' + c.name : 'Card mới';
+    fields().forEach(el => {
+      const k = el.dataset.k, v = c[k];
+      if (el.type === 'checkbox') el.checked = !!v;
+      else el.value = k === 'guide' ? (v || []).join('\n') : (v ?? '');
+    });
+    document.querySelector(`#modeSeg input[value="${c.href ? 'link' : 'set'}"]`).checked = true;
+    syncMode(); syncCover(); renderItems(); renderPromos(); scrollTo(0, 0);
+  }
+  const syncCover = () => { const im = $('#editView .img-field img'); im.src = img(data[cur].cover); im.style.visibility = data[cur].cover ? '' : 'hidden'; };
+  const syncMode = () => {
+    const link = $('#modeSeg input:checked').value === 'link';
+    $('#hrefField').classList.toggle('hidden', !link); $('#setFields').classList.toggle('hidden', link);
+  };
+  $('#modeSeg').onchange = () => {
+    const link = $('#modeSeg input:checked').value === 'link';
+    if (!link) delete data[cur].href; else data[cur].href = data[cur].href || '';
+    syncMode(); setDirty(true);
+  };
+  $('#editView').addEventListener('input', e => {
+    const el = e.target, k = el.dataset.k; if (!k || cur < 0) return;
+    const c = data[cur];
+    if (el.type === 'checkbox') c[k] = el.checked;
+    else if (k === 'guide') c.guide = el.value.split('\n').map(s => s.trim()).filter(Boolean);
+    else c[k] = el.value;
+    if (k === 'name') $('#editTitle').textContent = el.value ? 'Sửa: ' + el.value : 'Card mới';
+    if (k === 'cover') syncCover();
+    setDirty(true);
+  });
+  $('[data-upload="cover"]').onclick = () => pickImage((path, local) => {
+    data[cur].cover = path; document.querySelector('[data-k="cover"]').value = path;
+    const im = $('#editView .img-field img'); im.src = local; im.style.visibility = ''; setDirty(true);
+  });
+
+  // ---------- sub lists (items / promos) ----------
+  const subList = (box, getArr, setArr, defs, title, extra) => {
+    const render = () => {
+      const arr = getArr();
+      box.innerHTML = arr.length ? arr.map((it, j) => `
+        <div class="sub" data-j="${j}">
+          <div class="sub-head"><b>${title} ${j + 1}</b>
+            <button type="button" class="btn ghost icon" data-a="up" ${j ? '' : 'disabled'}>↑</button>
+            <button type="button" class="btn ghost icon" data-a="down" ${j < arr.length - 1 ? '' : 'disabled'}>↓</button>
+            <button type="button" class="btn danger sm" data-a="del">Xoá</button>
+          </div>
+          <div class="grid2">${defs.map(d => d.render(it)).join('')}</div>
+        </div>`).join('') : `<p style="color:var(--muted)">Chưa có ${title.toLowerCase()} nào.</p>`;
+    };
+    box.oninput = box.onchange = e => {
+      const el = e.target, s = el.closest('.sub'); if (!s || !el.dataset.f) return;
+      const it = getArr()[+s.dataset.j], f = el.dataset.f;
+      if (el.type === 'checkbox') { if (el.checked) it[f] = true; else delete it[f]; }
+      else if (el.type === 'radio') { if (el.value) it[f] = el.value; else delete it[f]; }
+      else it[f] = el.value;
+      if (f === 'preview') { const im = s.querySelector('.img-field img'); im.src = img(el.value); im.style.visibility = el.value ? '' : 'hidden'; }
+      setDirty(true);
+    };
+    box.onclick = e => {
+      const b = e.target.closest('button[data-a]'); if (!b) return;
+      const arr = getArr(), j = +b.closest('.sub').dataset.j;
+      if (b.dataset.a === 'up') [arr[j - 1], arr[j]] = [arr[j], arr[j - 1]];
+      else if (b.dataset.a === 'down') [arr[j + 1], arr[j]] = [arr[j], arr[j + 1]];
+      else if (b.dataset.a === 'del') { if (!confirm(`Xoá ${title.toLowerCase()} ${j + 1}?`)) return; arr.splice(j, 1); }
+      else if (b.dataset.a === 'upload') return pickImage((path, local) => {
+        arr[j].preview = path; const s = b.closest('.sub'); s.querySelector('[data-f="preview"]').value = path;
+        const im = s.querySelector('.img-field img'); im.src = local; im.style.visibility = ''; setDirty(true);
+      });
+      setArr(arr); setDirty(true); render();
+    };
+    return render;
+  };
+  const tf = (f, label, ph = '', full, area) => it => `<label class="f${full ? ' full' : ''}">${label}${area
+    ? `<textarea data-f="${f}" rows="3" placeholder="${esc(ph)}">${esc(it[f])}</textarea>`
+    : `<input type="text" data-f="${f}" value="${esc(it[f])}" placeholder="${esc(ph)}">`}</label>`;
+
+  const renderItems = subList($('#items'), () => data[cur].items, a => data[cur].items = a, [
+    { render: tf('name', 'Tên phiên bản', 'VD: Galaxy') },
+    { render: tf('link', 'Link', 'https://...') },
+    { render: tf('desc', 'Description', 'Mô tả ngắn', true, true) },
+    { render: it => `<label class="f full">Ảnh xem trước<div class="img-field"><img src="${esc(img(it.preview))}" style="${it.preview ? '' : 'visibility:hidden'}" alt=""><input type="text" data-f="preview" value="${esc(it.preview)}" placeholder="previews/ten-anh.jpg"><button type="button" class="btn ghost sm" data-a="upload">Tải ảnh</button></div></label>` },
+    { render: it => `<label class="check"><input type="checkbox" data-f="soon" ${it.soon ? 'checked' : ''}> Sắp ra mắt</label>` }
+  ], 'Phiên bản');
+  $('#addItem').onclick = () => { data[cur].items.push({ name: '', desc: '', preview: '', link: '' }); setDirty(true); renderItems(); };
+
+  const promos = () => [].concat(data[cur].promo || []);
+  const renderPromos = subList($('#promos'), promos, a => { if (a.length) data[cur].promo = a; else delete data[cur].promo; }, [
+    { render: tf('label', 'Nhãn nhỏ', "VD: Founder's North") },
+    { render: tf('cta', 'Chữ trên nút', 'Xem chi tiết →') },
+    { render: tf('text', 'Nội dung', 'Dùng <em>chữ</em> để in nghiêng', true, true) },
+    { render: tf('link', 'Link', 'https://...', true) },
+    { render: it => `<div class="full"><label class="f" style="margin-bottom:6px">Kiểu khung</label><div class="seg">${[['', 'Hồng'], ['blue', 'Xanh'], ['wide', 'Hồng – rộng hết hàng']].map(([v, t]) => `<label><input type="radio" data-f="style" name="st${Math.random()}" value="${v}" ${(it.style || '') === v ? 'checked' : ''}>${t}</label>`).join('')}</div></div>` }
+  ], 'Khung');
+  $('#addPromo').onclick = () => { const a = promos(); a.push({ label: '', text: '', cta: 'Xem chi tiết →', link: '' }); data[cur].promo = a; setDirty(true); renderPromos(); };
+
+  // ---------- settings ----------
+  const openSettings = () => { $('#tokenInput').value = token() || ''; $('#settings').classList.remove('hidden'); $('#tokenInput').focus(); };
+  $('#btnSettings').onclick = openSettings;
+  $('#noteSettings').onclick = e => { e.preventDefault(); openSettings(); };
+  $('#settings').onclick = e => { if (e.target.id === 'settings' || e.target.closest('[data-close]')) $('#settings').classList.add('hidden'); };
+  $('#tokenClear').onclick = () => { store.set('dg_token', null); $('#settings').classList.add('hidden'); $('#tokenNote').classList.remove('hidden'); toast('Đã xoá token trên máy này'); };
+  $('#settingsForm').onsubmit = async e => {
+    e.preventDefault();
+    const t = $('#tokenInput').value.trim(); if (!t) return;
+    store.set('dg_token', t);
+    const r = await gh(`${DATA_PATH}?ref=${BRANCH}`);
+    if (!r.ok) { toast('Token không truy cập được repo (lỗi ' + r.status + ')', true); return; }
+    $('#settings').classList.add('hidden'); toast('Đã kết nối GitHub ✦');
+    if (!dirty) load(); else { sha_ = (await r.json()).sha; $('#tokenNote').classList.add('hidden'); }
+  };
+
+  // ---------- start ----------
+  function start() { $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); load(); }
+  if (store.get('dg_admin', true) === '1') start();
+})();
+</script>
+</body>
+</html>

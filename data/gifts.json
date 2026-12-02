@@ -1,0 +1,114 @@
+[
+  {
+    "id": "habit",
+    "type": "Google Sheets Template",
+    "name": "Template Habit Tracker",
+    "desc": "Theo dõi thói quen mỗi ngày với bảng tick xinh xắn, tự tính % tiến độ.",
+    "cover": "previews/best-version.webp",
+    "promo": {
+      "label": "Founder's North",
+      "text": "Bạn cũng có thể tạo những quà tặng hay ho và giá trị cho học viên, khách hàng, followers cùng tư duy <em>AI First</em> khi tham gia khoá học <em>Bộ Tứ Chuyển Mình</em> của Founder's North.",
+      "cta": "Xem chi tiết →",
+      "link": "https://s2s.foundersnorth.com.vn/"
+    },
+    "guide": [
+      "Chọn phiên bản bạn thích bên dưới và bấm “Nhận bản sao”.",
+      "Đăng nhập Google, bấm “Make a copy” để lưu về Drive của bạn.",
+      "Gõ thói quen vào cột Thói quen, đổi tháng ở ô Tháng bắt đầu.",
+      "Tick mỗi ngày và ngắm tiến độ đẹp lên từng ngày ✦"
+    ],
+    "items": [
+      {
+        "name": "Galaxy",
+        "desc": "Tím xanh hiện đại – mơ mộng nhưng kỷ luật.",
+        "preview": "previews/galaxy.webp",
+        "link": "https://docs.google.com/spreadsheets/d/1miuPyWEkjJ5BI93W0f-71F-kFZ6rzM0qvUGq2_xwEQo/copy"
+      },
+      {
+        "name": "Summer",
+        "desc": "Vàng & xanh dương tươi sáng như nắng hè.",
+        "preview": "previews/summer.webp",
+        "link": "https://docs.google.com/spreadsheets/d/1hDtEdfs9TRGMH1eoHKOedT_E6JyYkFG5esYcUvJFH6g/copy"
+      },
+      {
+        "name": "Romantic Red",
+        "desc": "Đỏ rượu & hồng pastel – phiên bản đẹp nhất của bạn.",
+        "preview": "previews/best-version.webp",
+        "link": "https://docs.google.com/spreadsheets/d/17fysaoRsEkMRiqXb4v6t_Je6cCJPr4iwLEJxeQkRtHg/copy"
+      },
+      {
+        "name": "Violet Signature",
+        "desc": "Olive & hồng đặc trưng Violet, có biểu đồ theo ngày.",
+        "preview": "previews/violet-olive.png",
+        "link": "https://docs.google.com/spreadsheets/d/1rfePoNGBKWA9WFs_m76X07maxYR_Ve2pAEdxe3Z7AYU/copy"
+      }
+    ]
+  },
+  {
+    "id": "camnang",
+    "type": "Cẩm nang online",
+    "name": "Bộ Cẩm Nang Thiết Kế Hình Social",
+    "desc": "4 cẩm nang nhỏ giúp bạn chọn màu, chọn chữ, dùng biểu tượng và chụp hình có gu cho kênh social.",
+    "cover": "previews/cn-chuphinh.jpg",
+    "cta": "Đọc cẩm nang →",
+    "countLabel": "4 cẩm nang đắt giá",
+    "pickLabel": "Chọn cẩm nang",
+    "promo": [
+      {
+        "style": "blue",
+        "label": "Lớp học cùng Violet",
+        "text": "Bạn thấy các cẩm nang này hay ho nhưng muốn được đồng hành để nâng cấp hình ảnh có gu hơn? Hãy ghé thăm <em>Lớp Làm Hình Có Gu</em>.",
+        "cta": "Xem lớp học →",
+        "link": "https://visual.foundersnorth.com.vn/"
+      },
+      {
+        "style": "wide",
+        "label": "Founder's North",
+        "text": "Bạn cũng có thể đóng gói kỹ năng & kiến thức thành cẩm nang online như vậy khi tham gia khoá học <em>Bộ Tứ Chuyển Mình</em> của Founder's North.",
+        "cta": "Xem chi tiết →",
+        "link": "https://s2s.foundersnorth.com.vn/"
+      }
+    ],
+    "guide": [
+      "Chọn cẩm nang bạn muốn đọc bên dưới và bấm “Đọc cẩm nang”.",
+      "Đọc trực tiếp trên trình duyệt – không cần tải hay đăng nhập.",
+      "Lưu link lại để mở ra tham khảo mỗi khi thiết kế hình social ✦"
+    ],
+    "items": [
+      {
+        "name": "Màu Sắc",
+        "desc": "24 tông màu và ý nghĩa tâm lý – màu sắc nói gì về bạn?",
+        "preview": "previews/cn-mausac.jpg",
+        "link": "https://camnang.violetbui.com/mausac/"
+      },
+      {
+        "name": "Typography",
+        "desc": "Chọn và phối font không còn cực hình.",
+        "preview": "previews/cn-typography.jpg",
+        "link": "https://camnang.violetbui.com/typography/"
+      },
+      {
+        "name": "Biểu Tượng",
+        "desc": "100 biểu tượng cá nhân và ý nghĩa, dùng cho moodboard & Prompt AI.",
+        "preview": "previews/cn-bieutuong.jpg",
+        "link": "https://camnang.violetbui.com/bieutuong/"
+      },
+      {
+        "name": "Chụp Hình",
+        "desc": "Ánh sáng, bố cục, góc chụp – bí kíp cầm tay chỉ việc.",
+        "preview": "previews/cn-chuphinh.jpg",
+        "link": "https://camnang.violetbui.com/chuphinh/"
+      }
+    ]
+  },
+  {
+    "id": "slide",
+    "type": "SOP · Claude Skill",
+    "name": "SOP Skill Tạo Slide có Gu",
+    "desc": "Quy trình + skill giúp bạn dựng slide đẹp, đúng gu chỉ trong vài phút.",
+    "href": "https://canva.link/c96x1rfqw1tsfab",
+    "cover": "previews/slide.jpg",
+    "guide": [],
+    "items": []
+  }
+]
