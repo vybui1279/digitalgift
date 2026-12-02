@@ -1,0 +1,69 @@
+{
+  "marquee": [
+    "Digital Gift",
+    "Sống có gu",
+    "Free Digital Gift",
+    "Best Version",
+    "Làm việc có gu"
+  ],
+  "hero": {
+    "pill": "Quà tặng miễn phí từ Violet",
+    "title1": "Có gu",
+    "title2": "bắt đầu từ <em>những điều</em> nhỏ.",
+    "lead": "Những món quà digital do Violet Bùi thiết kế – từ template, công cụ đến bí kíp làm việc, giúp bạn sống và làm việc có gu và từng bước trở thành phiên bản tốt nhất của mình.",
+    "btn1": "Mở kho quà →",
+    "btn2": "Mời Violet cà phê",
+    "photo": "violet.jpg",
+    "word1": "Violet",
+    "word2": "Gift",
+    "credit": "Digital Gift / 2026",
+    "caption": "Sống chậm,\nlàm đẹp,\nlàm việc có gu."
+  },
+  "gifts": {
+    "eyebrow": "Kho quà tặng",
+    "title": "Chọn món quà bạn thích",
+    "desc": "Bấm vào từng bộ quà để xem các phiên bản và hướng dẫn sử dụng."
+  },
+  "donate": {
+    "eyebrow": "Ủng hộ Violet",
+    "title": "Nếu bạn thích món quà này, hãy mời Violet một ly cà phê nhé!",
+    "text": "Các món quà luôn miễn phí. Mỗi ly cà phê bạn gửi là động lực để Violet tiếp tục làm thêm nhiều món quà xinh xắn và nội dung có gu cho cộng đồng. Cảm ơn bạn rất nhiều ✦",
+    "amounts": [
+      { "label": "1 hộp sữa", "sub": "19K" },
+      { "label": "1 ly Nâu Đá", "sub": "39K" },
+      { "label": "1 bình trà Cold Brew", "sub": "69K" },
+      { "label": "Tuỳ tâm", "sub": "bao nhiêu cũng quý" }
+    ],
+    "qr": "qr.png",
+    "accountName": "BUI LE THAO VY",
+    "bank": "MB Bank",
+    "account": "0000528548297"
+  },
+  "course": {
+    "eyebrow": "Khoá học · Founder's North",
+    "title": "Làm Hình <em>Có Gu</em>",
+    "sub": "Biến “cực hình” thành cực phẩm.",
+    "lead": "Viết bài 30 phút, làm hình 3 tiếng? Đã đến lúc có gu hình ảnh riêng – đẹp, nhất quán, xứng tầm chuyên môn.",
+    "steps": [
+      { "title": "Tìm ra gu riêng", "text": "Màu, font, phong cách thành guideline cá nhân." },
+      { "title": "Làm hình A–Z", "text": "Chụp, chỉnh, bố cục, text – giữ đúng ảnh thật." },
+      { "title": "Một nhận diện", "text": "Đồng bộ bài đăng, cover Reels, thumbnail." },
+      { "title": "Xứng tầm chuyên môn", "text": "Tự tin đăng bài, tự tin báo giá." }
+    ],
+    "note": "Cho chủ doanh nghiệp, solo-expert & content creator.",
+    "btn1Text": "Xem chi tiết khoá học →",
+    "btn1Link": "https://visual.foundersnorth.com.vn/",
+    "btn2Text": "Xem học phí",
+    "btn2Link": "https://visual.foundersnorth.com.vn/#pricing",
+    "image": "previews/course-visual.jpg",
+    "imageLink": "https://visual.foundersnorth.com.vn/",
+    "badge": "H02 · Coming soon"
+  },
+  "footer": {
+    "slogan": "Giúp Bạn Xây Dựng Hình Ảnh Có Gu",
+    "instagram": "https://www.instagram.com/violetarentblue/",
+    "facebook": "https://www.facebook.com/violetbui.artist/",
+    "tiktok": "https://www.tiktok.com/@violetbui.artist",
+    "youtube": "https://www.youtube.com/@violetarentblue"
+  }
+}

@@ -79,6 +79,10 @@
   .seg input{display:none}
   .seg label:has(input:checked){background:var(--olive);color:var(--cream)}
   .hidden{display:none!important}
+  .tabs{display:flex;gap:4px;background:var(--cream-2);padding:4px;border-radius:999px;margin-bottom:22px;width:max-content;max-width:100%}
+  .tabs button{border:0;background:transparent;border-radius:999px;padding:9px 18px;font-weight:600;cursor:pointer;color:var(--muted)}
+  .tabs button.on{background:var(--white);color:var(--olive-dark);box-shadow:0 2px 6px rgba(74,50,40,.12)}
+  .hint{font-size:12px;color:var(--muted);margin:-6px 0 12px}
   .modal{position:fixed;inset:0;background:rgba(59,42,34,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
   .modal .box{background:var(--white);border-radius:20px;padding:24px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
   .modal .box h3{margin-bottom:10px}
@@ -115,6 +119,15 @@
     <div class="note hidden" id="tokenNote">
       Chưa kết nối GitHub nên chưa thể lưu lên web. Bấm <a href="#" id="noteSettings">Kết nối GitHub</a> để nhập token (chỉ cần làm 1 lần trên mỗi máy).
     </div>
+
+    <div class="tabs" id="tabs">
+      <button class="on" data-tab="gifts">Kho quà tặng</button>
+      <button data-tab="home">Nội dung trang chủ</button>
+    </div>
+
+    <section id="homeView" class="hidden">
+      <div id="homeForm"></div>
+    </section>
 
     <section id="listView">
       <div class="bar">
@@ -244,24 +257,39 @@
   const b64 = str => { const bytes = new TextEncoder().encode(str); let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b)); return btoa(bin); };
   const unb64 = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, '')), c => c.charCodeAt(0)));
 
-  const setDirty = v => { dirty = v; document.body.classList.toggle('dirty', v); $('#status').textContent = v ? '● Chưa lưu' : 'Đã đồng bộ'; };
+  // 2 file dữ liệu: kho quà + nội dung trang chủ
+  let site = {};
+  const FILES = {
+    gifts: { path: DATA_PATH, sha: null, dirty: false, msg: 'Admin: cập nhật kho quà', get: () => clean(data), set: v => data = v },
+    site: { path: 'data/site.json', sha: null, dirty: false, msg: 'Admin: cập nhật nội dung trang chủ', get: () => site, set: v => site = v }
+  };
+  const mark = (key, v) => {
+    FILES[key].dirty = v; dirty = Object.values(FILES).some(f => f.dirty);
+    document.body.classList.toggle('dirty', dirty); $('#status').textContent = dirty ? '● Chưa lưu' : 'Đã đồng bộ';
+  };
+  const setDirty = v => mark('gifts', v);
   addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
 
   async function load() {
     $('#tokenNote').classList.toggle('hidden', !!token());
-    try {
-      if (token()) {
-        const r = await gh(`${DATA_PATH}?ref=${BRANCH}&t=${Date.now()}`);
-        if (!r.ok) throw new Error('GitHub ' + r.status);
-        const j = await r.json(); sha_ = j.sha; data = JSON.parse(unb64(j.content));
-      } else {
-        data = await (await fetch('../' + DATA_PATH + '?t=' + Date.now())).json();
+    let failed = '';
+    for (const [key, f] of Object.entries(FILES)) {
+      try {
+        if (token()) {
+          const r = await gh(`${f.path}?ref=${BRANCH}&t=${Date.now()}`);
+          if (!r.ok) throw new Error('GitHub ' + r.status);
+          const j = await r.json(); f.sha = j.sha; f.set(JSON.parse(unb64(j.content)));
+        } else {
+          f.set(await (await fetch('../' + f.path + '?t=' + Date.now())).json());
+        }
+      } catch (e) {
+        failed = e.message;
+        try { f.set(await (await fetch('../' + f.path)).json()); } catch (e2) { f.set(key === 'gifts' ? [] : {}); }
       }
-    } catch (e) {
-      toast('Không tải được dữ liệu từ GitHub (' + e.message + '). Kiểm tra lại token.', true);
-      try { data = await (await fetch('../' + DATA_PATH)).json(); } catch (e2) { data = []; }
+      mark(key, false);
     }
-    setDirty(false); renderList();
+    if (failed) toast('Không tải được dữ liệu từ GitHub (' + failed + '). Kiểm tra lại token.', true);
+    renderList(); renderHome();
   }
 
   async function save() {
@@ -269,16 +297,20 @@
     const bad = data.find(c => !c.name || !c.id);
     if (bad) { toast('Có card thiếu tên hoặc mã card', true); return; }
     const ids = data.map(c => c.id); if (new Set(ids).size !== ids.length) { toast('Có 2 card trùng mã card', true); return; }
+    const todo = Object.entries(FILES).filter(([, f]) => f.dirty);
+    if (!todo.length) { toast('Không có thay đổi nào cần lưu'); return; }
     const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Đang lưu…';
     try {
-      const r = await gh(DATA_PATH, { method: 'PUT', body: JSON.stringify({
-        message: 'Admin: cập nhật kho quà', branch: BRANCH, sha: sha_ || undefined,
-        content: b64(JSON.stringify(clean(data), null, 2) + '\n')
-      }) });
-      const j = await r.json();
-      if (r.status === 409) throw new Error('Dữ liệu trên GitHub vừa bị đổi ở nơi khác. Tải lại trang rồi sửa lại nhé.');
-      if (!r.ok) throw new Error(j.message || r.status);
-      sha_ = j.content.sha; setDirty(false);
+      for (const [key, f] of todo) {
+        const r = await gh(f.path, { method: 'PUT', body: JSON.stringify({
+          message: f.msg, branch: BRANCH, sha: f.sha || undefined,
+          content: b64(JSON.stringify(f.get(), null, 2) + '\n')
+        }) });
+        const j = await r.json();
+        if (r.status === 409) throw new Error('Dữ liệu trên GitHub vừa bị đổi ở nơi khác. Tải lại trang rồi sửa lại nhé.');
+        if (!r.ok) throw new Error(j.message || r.status);
+        f.sha = j.content.sha; mark(key, false);
+      }
       toast('Đã lưu ✦ Web sẽ cập nhật sau khoảng 1 phút');
     } catch (e) { toast('Lưu thất bại: ' + e.message, true); }
     btn.disabled = false; btn.textContent = 'Lưu & đăng lên web';
@@ -445,6 +477,86 @@
   ], 'Khung');
   $('#addPromo').onclick = () => { const a = promos(); a.push({ label: '', text: '', cta: 'Xem chi tiết →', link: '' }); data[cur].promo = a; setDirty(true); renderPromos(); };
 
+  // ---------- tabs ----------
+  $('#tabs').onclick = e => {
+    const b = e.target.closest('button[data-tab]'); if (!b) return;
+    document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+    const home = b.dataset.tab === 'home';
+    $('#homeView').classList.toggle('hidden', !home);
+    $('#listView').classList.toggle('hidden', home);
+    $('#editView').classList.add('hidden'); cur = -1; renderList();
+  };
+
+  // ---------- nội dung trang chủ ----------
+  // [đường dẫn, nhãn, kiểu, gợi ý]; kiểu: text | area | lines | img | url
+  const EM = 'Bọc chữ trong <em>…</em> để in nghiêng màu hồng';
+  const HOME = [
+    ['Chữ chạy đầu trang', [['marquee', 'Các cụm chữ', 'lines', 'Mỗi dòng là một cụm']]],
+    ['Phần mở đầu (Hero)', [
+      ['hero.pill', 'Dòng nhỏ trên tiêu đề'], ['hero.title1', 'Tiêu đề – dòng 1'],
+      ['hero.title2', 'Tiêu đề – dòng 2', 'text', EM], ['hero.lead', 'Đoạn giới thiệu', 'area'],
+      ['hero.btn1', 'Nút chính'], ['hero.btn2', 'Nút mời cà phê'],
+      ['hero.photo', 'Ảnh chân dung', 'img'], ['hero.credit', 'Chữ nhỏ góc trên ảnh'],
+      ['hero.word1', 'Chữ lớn phía trên ảnh'], ['hero.word2', 'Chữ lớn phía dưới ảnh'],
+      ['hero.caption', 'Chú thích dưới ảnh', 'area', 'Mỗi dòng hiện thành một dòng']]],
+    ['Tiêu đề khu kho quà', [['gifts.eyebrow', 'Dòng nhỏ'], ['gifts.title', 'Tiêu đề'], ['gifts.desc', 'Mô tả', 'area']]],
+    ['Mời cà phê', [
+      ['donate.eyebrow', 'Dòng nhỏ'], ['donate.title', 'Tiêu đề', 'area'], ['donate.text', 'Lời nhắn', 'area'],
+      ['donate.amounts', 'Các mức ủng hộ', 'amounts'],
+      ['donate.qr', 'Ảnh mã QR', 'img'], ['donate.accountName', 'Tên chủ tài khoản'],
+      ['donate.bank', 'Ngân hàng'], ['donate.account', 'Số tài khoản']]],
+    ['Khoá học', [
+      ['course.eyebrow', 'Dòng nhỏ'], ['course.title', 'Tên khoá học', 'text', EM],
+      ['course.sub', 'Câu phụ'], ['course.lead', 'Mô tả', 'area'],
+      ['course.steps', 'Các điểm nổi bật', 'steps'], ['course.note', 'Ghi chú dưới cùng'],
+      ['course.btn1Text', 'Nút 1 – chữ'], ['course.btn1Link', 'Nút 1 – link', 'url'],
+      ['course.btn2Text', 'Nút 2 – chữ'], ['course.btn2Link', 'Nút 2 – link', 'url'],
+      ['course.image', 'Ảnh khoá học', 'img'], ['course.imageLink', 'Link khi bấm ảnh', 'url'],
+      ['course.badge', 'Nhãn trên ảnh']]],
+    ['Chân trang', [
+      ['footer.slogan', 'Slogan'], ['footer.instagram', 'Instagram', 'url', 'Để trống để ẩn icon'],
+      ['footer.facebook', 'Facebook', 'url'], ['footer.tiktok', 'TikTok', 'url'], ['footer.youtube', 'YouTube', 'url']]]
+  ];
+  const sget = p => p.split('.').reduce((o, k) => o == null ? o : o[k], site);
+  const sset = (p, v) => { const ks = p.split('.'), last = ks.pop(); let o = site; ks.forEach(k => o = o[k] ||= {}); o[last] = v; mark('site', true); };
+  const WIDE = ['area', 'lines', 'img', 'amounts', 'steps'];
+
+  function homeField([p, label, type = 'text', hint]) {
+    const v = sget(p), lab = `${label}${hint ? ` <small>${esc(hint)}</small>` : ''}`;
+    const cls = `f${WIDE.includes(type) ? ' full' : ''}`;
+    if (type === 'area' || type === 'lines') return `<label class="${cls}">${lab}<textarea data-p="${p}" data-t="${type}" rows="${type === 'lines' ? 5 : 3}">${esc(type === 'lines' ? (v || []).join('\n') : v)}</textarea></label>`;
+    if (type === 'img') return `<label class="${cls}">${lab}<div class="img-field"><img src="${esc(img(v))}" style="${v ? '' : 'visibility:hidden'}" alt=""><input type="text" data-p="${p}" value="${esc(v)}"><button type="button" class="btn ghost sm" data-up-home="${p}">Tải ảnh</button></div></label>`;
+    if (type === 'amounts') return `<div class="full"><label class="f" style="margin-bottom:6px">${lab}</label><div class="grid2">${(v || []).map((a, i) => `
+      <div class="sub" style="margin:0"><div class="grid2">
+        <label class="f">Mức ${i + 1}<input type="text" data-p="${p}" data-i="${i}" data-f="label" value="${esc(a.label)}"></label>
+        <label class="f">Dòng phụ<input type="text" data-p="${p}" data-i="${i}" data-f="sub" value="${esc(a.sub)}"></label>
+      </div></div>`).join('')}</div></div>`;
+    if (type === 'steps') return `<div class="full"><div class="sub-head"><b class="f" style="font-size:12px;color:var(--olive)">${lab}</b><button type="button" class="btn sm" data-step-add="${p}">+ Thêm</button></div>${(v || []).map((st, i) => `
+      <div class="sub"><div class="sub-head"><b>Điểm ${String(i + 1).padStart(2, '0')}</b><button type="button" class="btn danger sm" data-step-del="${i}" data-p="${p}">Xoá</button></div><div class="grid2">
+        <label class="f">Tiêu đề<input type="text" data-p="${p}" data-i="${i}" data-f="title" value="${esc(st.title)}"></label>
+        <label class="f">Mô tả<input type="text" data-p="${p}" data-i="${i}" data-f="text" value="${esc(st.text)}"></label>
+      </div></div>`).join('')}</div>`;
+    return `<label class="${cls}">${lab}<input type="${type === 'url' ? 'url' : 'text'}" data-p="${p}" value="${esc(v)}"${type === 'url' ? ' placeholder="https://..."' : ''}></label>`;
+  }
+  function renderHome() {
+    $('#homeForm').innerHTML = HOME.map(([title, fs]) => `<div class="panel"><h3>${title}</h3><div class="grid2">${fs.map(homeField).join('')}</div></div>`).join('');
+  }
+  $('#homeForm').addEventListener('input', e => {
+    const el = e.target, p = el.dataset.p; if (!p) return;
+    if (el.dataset.i != null) { const arr = sget(p); arr[+el.dataset.i][el.dataset.f] = el.value; mark('site', true); return; }
+    sset(p, el.dataset.t === 'lines' ? el.value.split('\n').map(s => s.trim()).filter(Boolean) : el.value);
+    const im = el.parentElement.querySelector('img'); if (im) { im.src = img(el.value); im.style.visibility = el.value ? '' : 'hidden'; }
+  });
+  $('#homeForm').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.upHome) pickImage((path, local) => {
+      sset(b.dataset.upHome, path); const box = b.parentElement;
+      box.querySelector('input').value = path; const im = box.querySelector('img'); im.src = local; im.style.visibility = '';
+    });
+    else if (b.dataset.stepAdd) { const p = b.dataset.stepAdd; sset(p, [...(sget(p) || []), { title: '', text: '' }]); renderHome(); }
+    else if (b.dataset.stepDel != null) { if (!confirm('Xoá điểm này?')) return; const arr = sget(b.dataset.p); arr.splice(+b.dataset.stepDel, 1); mark('site', true); renderHome(); }
+  });
+
   // ---------- settings ----------
   const openSettings = () => { $('#tokenInput').value = token() || ''; $('#settings').classList.remove('hidden'); $('#tokenInput').focus(); };
   $('#btnSettings').onclick = openSettings;
@@ -458,7 +570,11 @@
     const r = await gh(`${DATA_PATH}?ref=${BRANCH}`);
     if (!r.ok) { toast('Token không truy cập được repo (lỗi ' + r.status + ')', true); return; }
     $('#settings').classList.add('hidden'); toast('Đã kết nối GitHub ✦');
-    if (!dirty) load(); else { sha_ = (await r.json()).sha; $('#tokenNote').classList.add('hidden'); }
+    if (!dirty) load();
+    else {
+      for (const f of Object.values(FILES)) { const x = await gh(`${f.path}?ref=${BRANCH}`); if (x.ok) f.sha = (await x.json()).sha; }
+      $('#tokenNote').classList.add('hidden');
+    }
   };
 
   // ---------- start ----------
